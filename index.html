@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard Lớp 10A8</title>
+  <link href="style.css" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo">10A8</div>
+      <div class="brand-text">
+        <h1>Dashboard Lớp 10A8</h1>
+        <p>Đoàn kết • Tự tin • Sáng tạo</p>
+      </div>
+    </div>
+    <nav class="top-nav">
+      <a href="#home">Trang chủ</a>
+      <a href="#announce">Thông báo & Lịch</a>
+      <a href="#awards">Bảng vàng</a>
+      <a href="#study">Học tập</a>
+      <a href="#activities">Phong trào</a>
+      <a href="#discipline">Kỷ luật</a>
+      <a href="#parents">Phụ huynh</a>
+      <a href="#profiles">Hồ sơ HS</a>
+      <a href="#fun">Niềm vui</a>
+      <button id="themeToggle" class="btn ghost" title="Đổi giao diện">🌓</button>
+    </nav>
+  </header>
+
+  <!-- 1. Trang chủ – Gương mặt lớp -->
+  <section id="home" class="section">
+    <div class="banner card">
+      <div class="banner-content">
+        <h2>10A8 – Đoàn kết, tự tin, sáng tạo ✨</h2>
+        <p>Chào mừng đến với không gian số của lớp – nơi cập nhật học tập, phong trào và kỷ niệm!</p>
+        <div class="cta-row">
+          <a href="#announce" class="btn primary">Xem lịch & thông báo</a>
+          <a href="#awards" class="btn secondary">Gương mặt tiêu biểu</a>
+        </div>
+      </div>
+    </div>
+    <div class="home-grid">
+      <div class="card">
+        <h3>⏳ Đếm ngược sự kiện</h3>
+        <div class="countdown">
+          <div><span id="cd-days">00</span><label>Ngày</label></div>
+          <div><span id="cd-hours">00</span><label>Giờ</label></div>
+          <div><span id="cd-mins">00</span><label>Phút</label></div>
+          <div><span id="cd-secs">00</span><label>Giây</label></div>
+        </div>
+        <div class="cd-setup">
+          <label for="eventDate">Ngày giờ sự kiện:</label>
+          <input id="eventDate" type="datetime-local" />
+          <button id="saveEvent" class="btn">Lưu</button>
+          <small>💡 Gợi ý: Thi HK1, cắm trại, giải bóng đá…</small>
+        </div>
+      </div>
+
+      <div class="card tips">
+        <h3>🧭 Điều hướng nhanh</h3>
+        <div class="quick-links">
+          <a href="#study" class="chip">Tài liệu</a>
+          <a href="#activities" class="chip">Hoạt động</a>
+          <a href="#discipline" class="chip">Nề nếp</a>
+          <a href="#parents" class="chip">Phụ huynh</a>
+          <a href="#profiles" class="chip">Hồ sơ HS</a>
+          <a href="#fun" class="chip">Niềm vui</a>
+        </div>
+        <p class="muted">Nhấn vào thẻ để đến khu vực tương ứng.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Thông báo & Lịch học -->
+  <section id="announce" class="section">
+    <h2>📣 Thông báo & Lịch học</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📌 Thông báo quan trọng</h3>
+        <ul id="noticeList" class="list"></ul>
+        <div class="form-inline">
+          <input id="noticeInput" type="text" placeholder="Nhập thông báo mới…"/>
+          <button id="addNotice" class="btn">Thêm</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📅 Lịch học & kiểm tra</h3>
+        <div id="schedule" class="schedule"></div>
+      </div>
+    </div>
+    <div class="card remind">
+      <h3>⏰ Nhắc nhở trong tuần</h3>
+      <ul id="weeklyRemind" class="pill-list"></ul>
+    </div>
+  </section>
+
+  <!-- 3. Bảng vàng – Khen thưởng -->
+  <section id="awards" class="section">
+    <h2>🏅 Bảng vàng – Khen thưởng</h2>
+    <div id="awardList" class="award-grid"></div>
+    <div class="card star">
+      <h3>🌟 Ngôi sao tuần</h3>
+      <div id="starOfWeek" class="star-card"></div>
+    </div>
+  </section>
+
+  <!-- 4. Học tập – Tài nguyên -->
+  <section id="study" class="section">
+    <h2>📚 Học tập – Tài nguyên</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>📄 Tài liệu & đề</h3>
+        <ul id="docList" class="list"></ul>
+      </div>
+      <div class="card">
+        <h3>🎞️ Bài giảng</h3>
+        <ul id="lectureList" class="list"></ul>
+      </div>
+      <div class="card">
+        <h3>🧪 Quiz online</h3>
+        <ul id="quizList" class="list"></ul>
+      </div>
+    </div>
+    <div class="card tips">
+      <h3>💡 Mẹo học tốt</h3>
+      <ul id="tipsList" class="pill-list"></ul>
+    </div>
+  </section>
+
+  <!-- 5. Phong trào – Hoạt động -->
+  <section id="activities" class="section">
+    <h2>🏃‍♀️ Phong trào – Hoạt động</h2>
+    <div id="gallery" class="gallery"></div>
+    <div class="card">
+      <h3>🗓️ Lịch phong trào</h3>
+      <ul id="campaignList" class="list"></ul>
+    </div>
+    <div class="card">
+      <h3>🎨 Sáng tạo của lớp</h3>
+      <div id="creativeWall" class="creative-grid"></div>
+      <div class="form-inline">
+        <input id="creativeInput" type="text" placeholder="Mô tả tác phẩm/ý tưởng…"/>
+        <button id="addCreative" class="btn">Đăng</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Kỷ luật & Nề nếp -->
+  <section id="discipline" class="section">
+    <h2>🧭 Kỷ luật & Nề nếp</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📊 Theo dõi trong tuần</h3>
+        <table class="table" id="disciplineTable">
+          <thead><tr><th>Họ tên</th><th>Chuyên cần</th><th>Đồng phục</th><th>Đúng giờ</th><th>Điểm</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <small class="muted">Dữ liệu lưu cục bộ (localStorage), minh bạch & cập nhật ngay.</small>
+      </div>
+      <div class="card">
+        <h3>📝 Góp ý ẩn danh</h3>
+        <textarea id="feedbackText" rows="5" placeholder="Viết góp ý ẩn danh (tôn trọng & xây dựng)…"></textarea>
+        <div class="form-inline">
+          <button id="sendFeedback" class="btn">Gửi góp ý</button>
+          <button id="viewFeedback" class="btn ghost">Xem góp ý (GV)</button>
+        </div>
+        <ul id="feedbackList" class="list compact"></ul>
+        <small class="muted">Chỉ lưu trên máy của người xem. Dùng cho phản ánh nhanh, thầy/cô xử lý tế nhị.</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Phụ huynh đồng hành -->
+  <section id="parents" class="section">
+    <h2>👪 Phụ huynh đồng hành</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>📞 Liên hệ Ban đại diện</h3>
+        <ul class="list" id="parentContacts"></ul>
+      </div>
+      <div class="card">
+        <h3>🗓️ Kế hoạch họp phụ huynh</h3>
+        <ul class="list" id="parentPlan"></ul>
+      </div>
+      <div class="card">
+        <h3>💬 Kênh góp ý đến GVCN</h3>
+        <textarea id="parentMsg" rows="5" placeholder="Nhập lời nhắn…"></textarea>
+        <button id="sendParentMsg" class="btn">Gửi</button>
+        <ul id="parentMsgList" class="list compact"></ul>
+        <small class="muted">Tin nhắn chỉ hiển thị trên máy hiện tại (demo).</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Hồ sơ cá nhân học sinh -->
+  <section id="profiles" class="section">
+    <h2>🧑‍🎓 Hồ sơ cá nhân học sinh</h2>
+    <div id="studentGrid" class="student-grid"></div>
+  </section>
+
+  <!-- 9. Thư viện niềm vui -->
+  <section id="fun" class="section">
+    <h2>🎉 Thư viện niềm vui</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📝 Quote of the Day</h3>
+        <blockquote id="quoteBox"></blockquote>
+        <button id="newQuote" class="btn">Quote khác</button>
+      </div>
+      <div class="card">
+        <h3>💌 Thư cảm ơn</h3>
+        <div class="form-inline">
+          <input id="thanksFrom" type="text" placeholder="Từ (HS/PH)…"/>
+          <input id="thanksTo" type="text" placeholder="Gửi đến…"/>
+        </div>
+        <textarea id="thanksContent" rows="4" placeholder="Nội dung thư…"></textarea>
+        <button id="sendThanks" class="btn">Gửi thư</button>
+        <ul id="thanksList" class="list"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>📸 Ký ức tuổi học trò</h3>
+      <div id="memoryWall" class="gallery"></div>
+      <div class="form-inline">
+        <input id="memoryInput" type="text" placeholder="Mô tả kỷ niệm…"/>
+        <button id="addMemory" class="btn">Thêm</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Lớp 10A8 – Yêu thương & trưởng thành • Made with ❤️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
